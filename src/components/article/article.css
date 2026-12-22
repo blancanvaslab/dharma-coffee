@@ -1,0 +1,694 @@
+/* ------------------------------------------------------------------
+   /journal/:slug — a printed letter on a green desk
+------------------------------------------------------------------ */
+.desk {
+  padding-top: calc(var(--mast-h) + clamp(28px, 2.6vw, 44px));
+  background: var(--green);
+  color: var(--cream);
+}
+
+.letter {
+  --pad: clamp(28px, 3vw, 44px);
+  --body: clamp(17px, 0.3vw + 14.4px, 20px);
+  --measure: calc(var(--body) * 33);
+  --ground: var(--cream);
+  position: relative;
+  width: min(1200px, 100% - 2 * clamp(16px, 4vw, 72px));
+  margin-inline: auto;
+  background: var(--cream);
+  color: var(--green);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+/* the postcards' paper grain */
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .03 0 0 0 0 .25 0 0 0 0 .22 0 0 0 .9 -.36'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.letter > * {
+  position: relative;
+}
+
+.desk .letter :focus-visible {
+  outline-color: var(--green);
+}
+
+/* ---- Opening ---- */
+.letter__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: clamp(18px, 1.8vw, 28px) var(--pad) 0;
+  text-align: center;
+}
+
+.letter__back {
+  justify-self: start;
+}
+
+.letter__postage {
+  position: absolute;
+  top: clamp(20px, 2.2vw, 32px);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+}
+
+.letter__postage svg.postmark {
+  width: 132px;
+  margin-right: -30px;
+}
+
+.letter__postage .postmark--botanical {
+  margin-right: 0;
+  color: var(--olive);
+}
+
+.letter__title {
+  max-width: min(100%, 8.8em);
+  margin-top: clamp(40px, 3.6vw, 54px);
+  font-size: clamp(56px, 7.3vw, 108px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  word-spacing: 0.05em;
+  font-variation-settings: 'opsz' 144;
+  overflow-wrap: break-word;
+}
+
+.letter__title[data-length='medium'] {
+  max-width: 15em;
+  font-size: clamp(50px, 5.8vw, 88px);
+}
+
+.letter__title[data-length='long'] {
+  max-width: 17em;
+  font-size: clamp(44px, 4.8vw, 72px);
+  line-height: 1.06;
+}
+
+/* kept whole where it fits, so the headline breaks between its two halves */
+.letter__title em {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.letter__intro {
+  max-width: 31em;
+  margin-top: clamp(20px, 2vw, 30px);
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.letter__meta {
+  margin-top: clamp(16px, 1.5vw, 22px);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.letter__meta > * {
+  white-space: nowrap;
+}
+
+.letter__meta > *:not(:last-child)::after {
+  content: '·';
+  margin-inline: 0.55em 0.3em;
+}
+
+/* ---- Cover ---- */
+.cover {
+  --inset: 11%;
+  margin-top: clamp(36px, 3.4vw, 52px);
+}
+
+.cover__photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  clip-path: inset(0 calc((1 - var(--open, 0)) * var(--inset)));
+}
+
+.cover__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover[data-shape='square'],
+.cover[data-shape='portrait'] {
+  --inset: 6%;
+}
+
+.cover[data-shape='square'] .cover__photo {
+  width: min(74%, 840px);
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+
+.cover[data-shape='portrait'] .cover__photo {
+  width: min(64%, 720px);
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.cover figcaption {
+  padding: 12px var(--pad) 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---- Reading ---- */
+.letter__read {
+  padding-top: clamp(44px, 4.4vw, 68px);
+}
+
+.letter__body {
+  --beyond: clamp(0px, 10vw - 45px, 110px);
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--pad), 1fr) [wide-start] minmax(0, var(--beyond))
+    [text-start] minmax(0, var(--measure)) [text-end]
+    minmax(0, var(--beyond)) [wide-end] minmax(var(--pad), 1fr) [full-end];
+  font-size: var(--body);
+  line-height: 1.72;
+}
+
+.letter__body > * {
+  grid-column: text;
+  min-width: 0;
+}
+
+.letter__body > * + * {
+  margin-top: 1.25em;
+}
+
+.letter__body > p:first-child::first-letter {
+  float: left;
+  margin: 0.045em 0.09em 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 5.9em;
+  line-height: 0.76;
+  font-variation-settings: 'opsz' 144;
+}
+
+.letter__body > :is(h2, h3) + * {
+  margin-top: clamp(16px, 1.4vw, 20px);
+}
+
+.letter__body > h2 {
+  margin-top: clamp(48px, 4.2vw, 64px);
+  font-size: clamp(28px, 2.6vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+.letter__body > h3 {
+  margin-top: 40px;
+  font-size: clamp(22px, 1.7vw, 27px);
+  line-height: 1.25;
+}
+
+.letter__body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.letter__body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.letter__body li {
+  position: relative;
+  padding-left: 1.6em;
+}
+
+.letter__body li + li {
+  margin-top: 0.6em;
+}
+
+.letter__body ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.86em;
+  width: 0.9em;
+  height: 1px;
+  background: currentColor;
+}
+
+.letter__body ol {
+  counter-reset: step;
+}
+
+.letter__body ol > li {
+  counter-increment: step;
+}
+
+.letter__body ol > li::before {
+  content: counter(step) '.';
+  position: absolute;
+  left: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+@media (min-width: 700px) and (max-width: 1100px) {
+  .letter__title:is([data-length='medium'], [data-length='long']) {
+    max-width: min(100%, 13em);
+    margin-top: 58px;
+  }
+}
+
+/* tablets: the glass needs its margin more than the photographs need to reach into it */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .letter__body {
+    --beyond: 0px;
+    grid-template-columns: [full-start] minmax(82px, 1fr) [wide-start text-start] minmax(0, var(--measure)) [text-end wide-end] minmax(82px, 1fr) [full-end];
+  }
+}
+
+/* Photographs and engravings inside the text */
+.letter__body > .fig,
+.letter__body > .spread {
+  margin-block: clamp(36px, 3.4vw, 52px) clamp(12px, 1.2vw, 20px);
+}
+
+.letter__body > .fig--wide,
+.letter__body > .spread {
+  grid-column: wide;
+}
+
+.letter__body > .spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+
+.fig img {
+  width: 100%;
+  max-height: 82svh;
+  aspect-ratio: auto 3 / 2;
+  object-fit: contain;
+}
+
+.fig img[src*='-green'] {
+  max-height: 260px; /* small engravings keep their scale */
+}
+
+.spread .fig img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.fig figcaption {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Pull quote */
+.letter__body > .pull {
+  grid-column: wide;
+  margin-block: clamp(48px, 4.6vw, 72px) clamp(20px, 2vw, 32px);
+}
+
+.pull blockquote {
+  margin: 0;
+}
+
+.pull p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 3.3vw, 50px);
+  line-height: 1.17;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.letter__body > .note {
+  padding-left: 1.6em;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.letter__body > .source {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---- The glass of coffee, in the right margin ---- */
+.sip {
+  position: absolute;
+  top: 0;
+  right: var(--pad);
+  bottom: 0;
+  width: 40px;
+  pointer-events: none;
+}
+
+.sip__glass {
+  position: sticky;
+  top: calc(50svh - 22px);
+  display: block;
+  width: 40px;
+  height: 46px;
+}
+
+.letter__read .sip {
+  top: clamp(44px, 4.4vw, 68px);
+}
+
+.sip__coffee {
+  fill: var(--green);
+  transform: translateY(calc(var(--read, 0) * 26px));
+}
+
+.sip__line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* ---- The end of the letter ---- */
+.letter__end {
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 2.6vw, 38px);
+  padding: clamp(52px, 4.8vw, 76px) var(--pad) clamp(52px, 5vw, 80px);
+  text-align: center;
+}
+
+.letter__signoff {
+  display: grid;
+  gap: 4px;
+  font-family: var(--serif);
+  line-height: 1.25;
+}
+
+.letter__signoff::before {
+  content: '';
+  justify-self: center;
+  width: 44px;
+  height: 50px;
+  margin-bottom: 14px;
+  background: url('../../assets/img/botanical-green-160.webp') center / contain no-repeat;
+}
+
+.letter__signoff em {
+  font-size: 19px;
+}
+
+.letter__signoff strong {
+  font-size: clamp(22px, 2vw + 14px, 31px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pass {
+  position: relative;
+  width: fit-content;
+}
+
+.pass__stamp.pass__stamp .stamp {
+  color: var(--green);
+}
+
+.pass__stamp.pass__stamp .stamp__print {
+  color: var(--cream);
+}
+
+.pass__panel {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  width: 250px;
+  margin-left: -125px;
+  padding: 12px 22px;
+  background: var(--cream);
+  border: 1.5px solid var(--green);
+  animation: pass-in 200ms var(--ease-out);
+}
+
+@keyframes pass-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.pass__item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .pass__item:hover {
+    color: var(--olive);
+  }
+}
+
+/* ---- Another story? on the same desk ---- */
+.another {
+  padding: clamp(64px, 6.4vw, 104px) var(--gutter) clamp(72px, 7vw, 112px);
+  overflow: clip;
+}
+
+.another__title {
+  font-size: clamp(42px, 5vw, 80px);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.another .browse {
+  --card: min(940px, 100%, max(760px, (100svh - 330px) * 1.9));
+}
+
+.another--none {
+  text-align: center;
+}
+
+.another--none .stamp-link {
+  width: fit-content;
+  margin: 32px auto 0;
+}
+
+@media (max-width: 1023px) {
+  .another .browse {
+    --card: min(100% - 28px, 760px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Phones: the paper fills the screen but for a sliver of the desk
+------------------------------------------------------------------ */
+@media (max-width: 699px) {
+  .desk {
+    padding-top: calc(var(--mast-h) + 28px);
+  }
+  .letter {
+    --pad: 20px;
+    width: calc(100% - 12px);
+  }
+  .letter__head {
+    padding-top: 14px;
+  }
+  .letter__postage {
+    top: 16px;
+    right: 16px;
+  }
+  .letter__postage svg.postmark {
+    display: none;
+  }
+  .letter__postage .postmark--botanical .stamp {
+    zoom: 0.82;
+  }
+  .letter__title {
+    margin-top: 30px;
+    font-size: clamp(42px, 12.6vw, 58px);
+  }
+  .letter__title[data-length='medium'] {
+    font-size: clamp(38px, 11vw, 50px);
+  }
+  .letter__title[data-length='long'] {
+    font-size: clamp(34px, 9.2vw, 42px);
+  }
+  .letter__intro {
+    margin-top: 18px;
+    font-size: clamp(17px, 4.6vw, 19px);
+  }
+  .letter__meta {
+    font-size: 14px;
+  }
+  .letter__draft {
+    display: block;
+  }
+  .letter__meta > :has(+ .letter__draft)::after {
+    display: none;
+  }
+  .cover {
+    --inset: 6%;
+    margin-top: 30px;
+  }
+  .cover__photo {
+    aspect-ratio: 1;
+  }
+  .cover[data-shape] .cover__photo {
+    width: 100%;
+  }
+  .letter__read {
+    padding-top: 40px;
+  }
+  /* in the masthead, between the Visit ticket and the wordmark */
+  .sip.sip {
+    position: fixed;
+    z-index: 101;
+    top: 17px;
+    right: auto;
+    bottom: auto;
+    left: max(91px, 50vw - 102px);
+    width: 24px;
+    height: 28px;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+  @media (max-width: 359px) {
+    .sip.sip {
+      left: 85px;
+    }
+  }
+  @media (min-width: 480px) {
+    .sip.sip {
+      left: calc(50vw - 90px);
+    }
+  }
+  .sip.sip[data-reading] {
+    opacity: 1;
+  }
+  .sip__glass {
+    position: static;
+    width: 24px;
+    height: 28px;
+  }
+  .sip__line {
+    stroke-width: 2.2;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Postcard to letter (router.ts, openStory). `vt` is on the page for both pictures the browser
+   takes, `vt-story` only once the article is in place.
+------------------------------------------------------------------ */
+.vt .mast {
+  view-transition-name: mast;
+}
+
+.vt-story .letter {
+  view-transition-name: story-card;
+}
+
+.vt-story .letter__head {
+  view-transition-name: story-words;
+}
+
+.vt-story .cover__photo {
+  view-transition-name: story-cover;
+}
+
+/* For the length of the change the mask becomes the picture's real frame, showing the same part of it.
+   78% (88% on a phone) of the paper is in view, so the photograph is 100/78 as wide as its frame. */
+.vt-story .cover[data-shape='landscape'] .cover__photo {
+  --part: 0.78;
+  width: calc(100% * var(--part));
+  aspect-ratio: calc(16 / 9 * var(--part));
+  margin-inline: auto;
+  clip-path: none;
+}
+
+.vt-story .cover[data-shape='landscape'] .cover__photo img {
+  inset: 0 auto auto 50%;
+  width: calc(100% / var(--part));
+  transform: translateX(-50%);
+}
+
+@media (max-width: 699px) {
+  .vt-story .cover[data-shape='landscape'] .cover__photo {
+    --part: 0.88;
+    aspect-ratio: var(--part);
+  }
+}
+
+.vt::view-transition-old(root),
+.vt::view-transition-new(root) {
+  animation-duration: 380ms;
+}
+
+.vt::view-transition-group(story-card),
+.vt::view-transition-group(story-cover) {
+  animation-duration: 760ms;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.16, 1);
+}
+
+/* the card's paper grows into the letter */
+.vt::view-transition-group(story-card) {
+  background: var(--cream);
+}
+
+.vt::view-transition-old(story-card) {
+  animation-duration: 180ms;
+}
+
+.vt::view-transition-new(story-card) {
+  animation-duration: 260ms;
+  animation-delay: 480ms;
+  animation-fill-mode: both;
+}
+
+.vt::view-transition-image-pair(story-cover) {
+  overflow: hidden;
+}
+
+.vt::view-transition-old(story-cover),
+.vt::view-transition-new(story-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 500ms;
+}
+
+.vt::view-transition-new(story-words) {
+  animation: story-words 420ms 420ms var(--ease-out) both;
+}
+
+@keyframes story-words {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

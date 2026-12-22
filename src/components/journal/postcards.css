@@ -1,0 +1,427 @@
+/* ------------------------------------------------------------------
+   The Journal on the home page: a stack of postcards on the green
+------------------------------------------------------------------ */
+.journal {
+  overflow: clip;
+  /* the next chapter is green too and brings its own space above, so no margin here:
+     it would let the cream page show through */
+  padding: clamp(64px, 7vw, 112px) var(--gutter) clamp(16px, 2vw, 32px);
+  background: var(--green);
+  color: var(--cream);
+}
+
+.journal__head {
+  text-align: center;
+}
+
+.journal__title {
+  font-size: clamp(44px, 6vw, 92px);
+  letter-spacing: -0.025em;
+  word-spacing: 0.08em;
+}
+
+.journal__title em {
+  margin-left: 0.06em;
+  letter-spacing: -0.015em;
+}
+
+.journal__intro {
+  max-width: 650px;
+  margin: clamp(18px, 1.6vw, 24px) auto 0;
+  font-size: clamp(16px, 0.3vw + 14px, 19px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* ---- The table: stack, arrows either side, marks below ---- */
+.browse {
+  --card: min(1040px, 100%, max(800px, (100svh - 395px) * 1.9));
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 32px clamp(20px, 3.4vw, 56px);
+  align-items: center;
+  justify-items: center;
+  max-width: 1320px;
+  /* the cards behind rise about 24px above the front one */
+  margin: clamp(68px, 5.6vw, 84px) auto 0;
+}
+
+.posts {
+  z-index: 1;
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  isolation: isolate;
+  width: var(--card);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.posts[data-count='1'] {
+  grid-column: 1 / -1;
+}
+
+.posts > li {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  container-type: inline-size;
+  will-change: transform;
+}
+
+/* the longer shadow of a card lifted off the table; usePostcardDeck sets --lift */
+.posts > li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 34px 60px -18px rgb(0 0 0 / 0.5);
+  opacity: var(--lift, 0);
+}
+
+.browse__btn {
+  z-index: 0;
+  display: grid;
+  grid-row: 1;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+.browse__btn .arrow {
+  width: 26px;
+  height: 26px;
+}
+
+.browse__btn--prev {
+  grid-column: 1;
+}
+
+.browse__btn--next {
+  grid-column: 3;
+}
+
+.browse__marks {
+  display: flex;
+  grid-column: 2;
+  grid-row: 2;
+  gap: 10px;
+  align-items: center;
+  height: 4px;
+}
+
+.browse__marks span {
+  width: 22px;
+  height: 1px;
+  background: var(--cream);
+  transition:
+    width 420ms var(--ease-out),
+    height 420ms var(--ease-out);
+}
+
+.browse__marks [data-on] {
+  width: 40px;
+  height: 3px;
+}
+
+.journal__all {
+  display: block;
+  width: fit-content;
+  margin: clamp(36px, 3vw, 44px) auto 0;
+}
+
+/* ---- One postcard ---- */
+.post {
+  --ground: var(--cream);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(16px, 2.4cqi, 26px);
+  background: var(--cream);
+  color: var(--green);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.22),
+    0 18px 36px -14px rgb(0 0 0 / 0.42);
+}
+
+/* paper grain: green flecks at the edge of visibility */
+.post::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .03 0 0 0 0 .25 0 0 0 0 .22 0 0 0 .9 -.36'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.post > * {
+  position: relative;
+  opacity: var(--ink, 1);
+}
+
+.post__words {
+  position: static;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 18px;
+}
+
+.post__title {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(25px, 4.4cqi, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.post__synopsis {
+  position: relative;
+  max-width: 44ch;
+  margin-top: 12px;
+  font-size: clamp(16px, 1.8cqi, 18px);
+  line-height: 1.5;
+}
+
+.post__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 84px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.post__plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 10 / 9;
+  background: var(--olive);
+}
+
+.post__plate img {
+  width: auto;
+  height: 74%;
+}
+
+/* ---- The stamp: Read Story ---- */
+.stamp {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.stamp__paper {
+  position: absolute;
+  inset: 0;
+  fill: currentColor;
+}
+
+.stamp__print {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.stamp-link {
+  display: block;
+  flex: none;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* the whole postcard is the target: take hold of it anywhere, or press the stamp */
+.post__link {
+  cursor: grab;
+  color: var(--green);
+}
+
+.post__link::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.stamp-link .stamp {
+  z-index: 2;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.28));
+  transition:
+    transform 260ms var(--ease-out),
+    filter 260ms var(--ease-out);
+}
+
+.stamp-link .stamp__print {
+  color: var(--green);
+}
+
+.post__link .stamp__print {
+  color: var(--cream);
+}
+
+.is-dragging,
+.is-dragging * {
+  cursor: grabbing !important;
+}
+
+.on-dark .post__link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 7px;
+}
+
+/* ---- Postal ink ---- */
+.postmark {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--olive);
+}
+
+svg.postmark {
+  width: 136px;
+  margin-right: -6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  transform: rotate(-7deg);
+}
+
+svg.postmark--waves {
+  width: 84px;
+  margin-right: 0;
+}
+
+.postmark text {
+  fill: currentColor;
+  stroke: none;
+}
+
+.postmark__ring {
+  font: 600 8.5px var(--sans);
+}
+
+.postmark__name {
+  font: italic 500 11px var(--serif);
+  text-anchor: middle;
+}
+
+.postmark--botanical {
+  margin-right: 4px;
+  line-height: 0;
+  transform: rotate(4deg);
+}
+
+.postmark--botanical img {
+  width: 36px;
+  height: auto;
+}
+
+.journal__notice {
+  margin-top: 24px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* no room for the round mark beside the stamp: leave it off rather than shrink it */
+@container (max-width: 270px) {
+  .postmark {
+    display: none;
+  }
+}
+
+/* ---- Handling ---- */
+@media (hover: hover) {
+  .posts:not(.is-dragging) .post:hover .jcover img {
+    transform: scale(1.025);
+  }
+  .post:hover .stamp-link .arrow {
+    --go: 1;
+  }
+  .post:hover .stamp-link .stamp,
+  .stamp-link:hover .stamp {
+    transform: translateY(-4px) rotate(-0.5deg);
+    filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.26));
+  }
+}
+
+.stamp-link:active .stamp {
+  transform: translateY(1px) rotate(-2deg) scale(0.98);
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.3));
+  transition-duration: 90ms;
+}
+
+/* Landscape wherever the card is wide enough to read: picture left, message right */
+@container (min-width: 560px) {
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    gap: clamp(20px, 3.6cqi, 40px);
+  }
+  .post__words {
+    justify-content: center;
+    margin-top: 0;
+    padding-right: 1cqi;
+  }
+  .post__synopsis {
+    margin-top: clamp(12px, 1.8cqi, 20px);
+  }
+  .post__foot {
+    margin-top: clamp(8px, 2cqi, 22px);
+  }
+}
+
+/* Portrait card: a shallower picture keeps the whole card on a phone screen */
+@container (max-width: 559px) {
+  .post .jcover,
+  .post__plate {
+    aspect-ratio: 7 / 5 !important;
+  }
+}
+
+/* Tablets and phones: the arrows join the marks under the stack */
+@media (max-width: 1023px) {
+  .browse {
+    --card: min(100% - 28px, 760px);
+    grid-template-columns: 1fr auto auto auto 1fr;
+    gap: 20px 12px;
+    margin-top: clamp(52px, 8vw, 72px);
+  }
+  .posts,
+  .posts[data-count='1'] {
+    grid-column: 1 / -1;
+  }
+  .browse__btn {
+    grid-row: 2;
+  }
+  .browse__btn--prev {
+    grid-column: 2;
+  }
+  .browse__marks {
+    grid-column: 3;
+  }
+  .browse__btn--next {
+    grid-column: 4;
+  }
+  .journal__all {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post:hover .jcover img {
+    transform: none;
+  }
+  .stamp-link .stamp,
+  .post:hover .stamp-link .stamp,
+  .stamp-link:hover .stamp {
+    transform: rotate(-3deg);
+  }
+}

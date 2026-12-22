@@ -1,0 +1,367 @@
+/* ------------------------------------------------------------------
+   Masthead: a printed coffee label with a shallow central drop
+------------------------------------------------------------------ */
+.mast {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.mast__bar {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--mast-h);
+  padding-inline: var(--gutter);
+  background: var(--cream);
+  border-bottom: 1px solid var(--green);
+  transition: height 300ms var(--ease);
+}
+
+.mast.is-compact .mast__bar {
+  height: 60px;
+}
+
+.mast__nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 44px);
+}
+
+.mast__nav--right ul {
+  justify-content: flex-end;
+}
+
+.mast__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.mast__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--fast) var(--ease);
+}
+
+.mast__link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Home: the wordmark sits in the label's drop */
+.mast__home {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 10px 28px 0;
+  margin-bottom: -14px;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.mast__word {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 72;
+  transition: font-size 300ms var(--ease);
+}
+
+.mast__sub {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-right: -0.22em;
+}
+
+.mast.is-compact .mast__word {
+  font-size: 28px;
+}
+
+.mast__drop {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--mast-h) - 1px);
+  width: 296px;
+  height: 22px;
+  transform: translateX(-50%);
+  overflow: visible;
+  transition: top 300ms var(--ease);
+}
+
+.mast.is-compact .mast__drop {
+  top: 59px;
+}
+
+.mast__drop-fill {
+  fill: var(--cream);
+}
+
+.mast__drop-rule {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Ticket-shaped Visit Us link */
+.ticket {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  filter: none;
+}
+
+.ticket__body,
+.ticket__stub {
+  display: inline-flex;
+  align-items: center;
+  background: var(--green);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.ticket__body {
+  padding: 0 16px 0 20px;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 6px, #000 6.5px);
+  mask: radial-gradient(circle at 0 50%, transparent 6px, #000 6.5px);
+}
+
+.ticket__stub {
+  padding: 0 16px 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-left: 1.5px dashed var(--cream);
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px);
+  mask: radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px);
+}
+
+.ticket:hover .ticket__body,
+.ticket:hover .ticket__stub {
+  background: var(--olive);
+}
+
+.ticket:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+.ticket--compact {
+  font-size: 14px;
+}
+
+.ticket--compact .ticket__body {
+  padding: 0 10px 0 14px;
+}
+
+.ticket--compact .ticket__stub {
+  padding: 0 12px 0 8px;
+}
+
+/* Menu button (phones and small tablets) */
+.mast__menu-btn,
+.mast__mobile-visit {
+  display: none;
+}
+
+.mast__menu-btn {
+  justify-self: end;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 2px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mast__menu-lines {
+  position: relative;
+  width: 22px;
+  height: 8px;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+
+@media (max-width: 899px) {
+  .mast__nav {
+    display: none;
+  }
+  .mast__menu-btn,
+  .mast__mobile-visit {
+    display: inline-flex;
+  }
+  .mast__home {
+    padding: 6px 12px 0;
+    margin-bottom: -12px;
+  }
+  .mast__word,
+  .mast.is-compact .mast__word {
+    font-size: 26px;
+  }
+  .mast__sub {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    margin-right: -0.2em;
+  }
+  .mast.is-compact .mast__bar {
+    height: 56px;
+  }
+  .mast__drop {
+    width: 200px;
+    height: 16px;
+  }
+  .mast.is-compact .mast__drop {
+    top: 55px;
+  }
+}
+
+@media (max-width: 479px) {
+  .ticket--compact .ticket__stub {
+    display: none;
+  }
+  .ticket--compact .ticket__body {
+    padding: 0 14px 0 17px;
+  }
+}
+
+@media (max-width: 359px) {
+  .mast__sub {
+    display: none;
+  }
+  .mast__home {
+    margin-bottom: -8px;
+  }
+  .mast__drop {
+    width: 150px;
+    height: 12px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Full-screen green index
+------------------------------------------------------------------ */
+.index {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter) max(24px, env(safe-area-inset-bottom));
+  background: var(--green);
+  color: var(--cream);
+  overflow-y: auto;
+}
+
+.index[hidden] {
+  display: none;
+}
+
+.index__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--mast-h);
+  border-bottom: 1px solid var(--cream);
+}
+
+.index__word {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.035em;
+}
+
+.index__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.index__list {
+  margin-top: clamp(28px, 8vh, 64px);
+}
+
+.index__list li {
+  border-bottom: 1px solid var(--cream);
+}
+
+.index__list a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 0 14px;
+  text-decoration: none;
+}
+
+.index__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.index__label {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(38px, 11vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  transition: transform var(--fast) var(--ease);
+}
+
+.index__list a:hover .index__label {
+  transform: translateX(8px);
+}
+
+.index.is-open .index__list li {
+  animation: index-in 520ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i) * 55ms);
+}
+
+@keyframes index-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.index__foot {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 15px;
+}

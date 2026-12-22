@@ -1,0 +1,217 @@
+/* ------------------------------------------------------------------
+   Footer: ends like a printed poster
+------------------------------------------------------------------ */
+.foot {
+  position: relative;
+  background: var(--green);
+  color: var(--cream);
+  padding-top: clamp(72px, 7vw, 112px);
+  overflow-x: clip;
+}
+
+/* Label-shaped edge echoing the masthead drop, rising into the visit panel */
+.foot__tab {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  width: 300px;
+  height: 41px;
+  transform: translateX(-50%);
+}
+
+.foot__tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  clip-path: polygon(30px 0, calc(100% - 30px) 0, 100% 100%, 0 100%);
+}
+
+.foot__tab img {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 64px;
+  height: auto;
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+.foot__grid {
+  align-items: center;
+  row-gap: 28px;
+}
+
+.foot__nav {
+  grid-column: 1 / 7;
+}
+
+.foot__nav ul,
+.foot__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 2.2vw, 36px);
+}
+
+.foot__nav a,
+.foot__social a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0% 1px no-repeat;
+  transition: background-size var(--fast) var(--ease);
+}
+
+.foot__nav a:hover,
+.foot__social a:hover {
+  background-size: 100% 1px;
+}
+
+.foot__social {
+  grid-column: 7 / 11;
+}
+
+.foot__top {
+  grid-column: 11 / 13;
+  justify-self: end;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.foot__top svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 600ms var(--ease-out);
+}
+
+.foot__top circle {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.foot__top text {
+  fill: var(--cream);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.foot__top .arrow {
+  position: static;
+  width: 24px;
+  height: 24px;
+  transition: transform 240ms var(--ease);
+}
+
+.foot__top:hover svg:not(.arrow) {
+  transform: rotate(-90deg);
+}
+
+/* Viewport-wide live wordmark */
+.foot__word {
+  overflow: clip; /* the glyph box is taller than the line and would lengthen the page */
+  margin-top: clamp(40px, 5vw, 80px);
+  padding-inline: var(--gutter);
+  line-height: 0.8;
+  text-align: center;
+  border-top: 1px solid var(--cream);
+}
+
+.foot__word span {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  /* fitted to "Dharma" at opsz 144; see footer QA notes in README */
+  font-size: calc((100vw - 2 * var(--gutter)) * var(--word-fit, 0.3));
+  letter-spacing: -0.045em;
+  font-variation-settings: 'opsz' 144;
+  padding: 0.08em 0.04em 0.1em 0;
+  white-space: nowrap;
+}
+
+.foot__base {
+  align-items: baseline;
+  row-gap: 10px;
+  padding-top: 18px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--cream);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.foot__sub {
+  grid-column: 1 / 5;
+}
+
+.foot__credit {
+  grid-column: 5 / 10;
+  max-width: 60ch;
+}
+
+.foot__copy {
+  grid-column: 10 / 13;
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .foot__nav {
+    grid-column: 1 / -1;
+  }
+  .foot__social {
+    grid-column: 1 / 7;
+  }
+  .foot__top {
+    grid-column: 7 / 9;
+  }
+  .foot__sub,
+  .foot__credit,
+  .foot__copy {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 639px) {
+  .foot__tab {
+    width: 200px;
+    height: 33px;
+    top: -32px;
+  }
+  .foot__tab img {
+    width: 52px;
+  }
+  .foot__nav {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+  .foot__nav ul {
+    display: grid;
+  }
+  .foot__top {
+    grid-column: 3 / 5;
+    grid-row: 1;
+    align-self: start;
+    width: 104px;
+    height: 104px;
+  }
+  .foot__social {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 12px;
+    border-top: 1px solid var(--cream);
+  }
+}

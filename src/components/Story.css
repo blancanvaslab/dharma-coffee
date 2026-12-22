@@ -1,0 +1,1112 @@
+/* ------------------------------------------------------------------
+   Our Story: The Journey of Dharma, a scroll-driven story map
+   Default (reduced motion, save-data, short screens): head, still map, the cards in order.
+   .journey-on (set by story/journey.ts): one pinned, full-bleed atlas with floating postcards.
+------------------------------------------------------------------ */
+.story {
+  --nav-h: 76px;
+  --card-w: clamp(340px, 26vw, 400px);
+  position: relative;
+  margin-top: var(--chapter);
+  padding: var(--chapter) 0 clamp(56px, 7vw, 112px);
+  background: var(--green);
+  color: var(--cream);
+  overflow-x: clip;
+}
+
+/* Olive stamp: the address plate, in cream type */
+/* ------------------------------------------------------------------
+   Static layout
+------------------------------------------------------------------ */
+.story__pin {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.story__intro-block {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+}
+
+.story__title {
+  grid-column: 1 / 9;
+}
+
+.story__intro {
+  grid-column: 9 / 13;
+  padding-bottom: 0.5em;
+}
+
+.story__cue,
+.story__nav {
+  display: none;
+}
+
+.story__map {
+  grid-column: 1 / -1;
+  position: relative;
+  height: clamp(320px, 46vw, 600px);
+  margin-top: clamp(40px, 5vw, 80px);
+  overflow: hidden;
+  border: 1px solid var(--cream);
+}
+
+.story__cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: var(--gap);
+  align-items: start;
+}
+
+/* ------------------------------------------------------------------
+   The postcards (both layouts)
+------------------------------------------------------------------ */
+.story__card {
+  position: relative;
+  padding: clamp(24px, 2vw, 30px);
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--green);
+  /* a printed keyline inside the edge, like a card stock border */
+  outline: 1px solid var(--olive);
+  outline-offset: -8px;
+}
+
+.story__card :focus-visible {
+  outline-color: var(--green);
+}
+
+.story__card-year {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(48px, 3.8vw, 62px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  font-variation-settings: 'opsz' 144;
+}
+
+.story__card-place {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--olive);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--olive);
+}
+
+.story__card-text {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.story__visit {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--olive);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.story__address {
+  display: grid;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.story__hours {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.story__hours > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 12px;
+}
+
+.story__hours dt {
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.story__hours dd span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.story__cta {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.story__cta:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--cream);
+}
+
+/* ------------------------------------------------------------------
+   The atlas (shared by both layouts)
+------------------------------------------------------------------ */
+.story__land,
+.story__city,
+.story__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.story__land-path {
+  fill: var(--olive);
+  stroke: var(--cream);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* OpenStreetMap streets of central Semarang */
+.story__city {
+  visibility: hidden;
+}
+
+.story__city path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.story__street {
+  stroke: var(--cream);
+}
+
+.story__street--regional {
+  stroke-width: 1.4;
+  stroke-opacity: 0.85;
+}
+
+.story__street--local {
+  stroke-width: 0.6;
+  stroke-opacity: 0.42;
+}
+
+.story__street--minor {
+  stroke-width: 1.1;
+  stroke-opacity: 0.75;
+}
+
+.story__street--major {
+  stroke-width: 1.8;
+}
+
+.story__street--home {
+  stroke: var(--cream);
+  stroke-width: 3.2;
+}
+
+.story__river {
+  stroke: var(--green);
+  stroke-width: 3;
+}
+
+.story__rail {
+  stroke: var(--cream);
+  stroke-width: 1.2;
+  stroke-dasharray: 7 4;
+  stroke-opacity: 0.8;
+}
+
+.story__grid {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 0.6;
+  stroke-dasharray: 1 5;
+}
+
+.story__route {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 7;
+}
+
+/* mask luminance only: never painted */
+.story__route-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 16;
+}
+
+.story__leader {
+  visibility: hidden;
+}
+
+.story__leader path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* a green halo keeps the line legible over cream streets */
+.story__leader-halo {
+  stroke: var(--green);
+  stroke-width: 5;
+}
+
+.story__leader-line {
+  stroke: var(--cream);
+  stroke-width: 1.5;
+}
+
+.story__leader-end {
+  fill: var(--cream);
+  stroke: var(--green);
+  stroke-width: 1.5;
+}
+
+.story__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.story__geo,
+.story__grid-label,
+.story__street-label,
+.story__place-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.story__street-label,
+.story__place-label {
+  visibility: hidden;
+}
+
+.story__geo > span,
+.story__street-label > span,
+.story__place-label > span {
+  display: block;
+  transform: translate(-50%, -50%);
+}
+
+.story__geo--land {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.story__geo--sea {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.story__geo--city > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transform: translate(-3px, -50%);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.story__geo--city > span::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+/* Street labels sit on their street, set in the rotation of the street itself */
+.story__street-label {
+  transform-origin: 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.story__street-label > span {
+  padding: 1px 4px;
+  background: var(--olive);
+}
+
+.story__street-label--water {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.story__street-label--home {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* No. 14's own street: set along the street, ending just before the checkpoint */
+.story__street-label--home > span {
+  padding: 1px 6px;
+  transform: translate(calc(-100% - 30px), -50%);
+}
+
+.story__place-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.story__place-label--station > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 11px;
+}
+
+.story__place-label--station > span::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--cream);
+  background: var(--olive);
+}
+
+.story__grid-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.story__grid-label[data-axis='x'] {
+  margin: -24px 0 0 6px;
+}
+
+.story__grid-label[data-axis='y'] {
+  margin: -16px 0 0 12px;
+}
+
+/* Checkpoints: double ring. Upcoming = hollow, active = full with one ripple, done = solid dot */
+.story__marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cream);
+  will-change: transform;
+}
+
+.story__marker > span {
+  grid-area: 1 / 1;
+}
+
+.story__marker-ring {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  background: var(--green);
+  transition: transform 300ms var(--ease);
+}
+
+.story__marker-dot {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  background: var(--green);
+  transition: background-color 300ms var(--ease);
+}
+
+.story__marker-today {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--green), inset 0 0 0 3px var(--green);
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    opacity 400ms var(--ease),
+    transform 600ms var(--ease-out);
+}
+
+.story__marker[data-today='true'] .story__marker-today {
+  opacity: 1;
+  transform: none;
+}
+
+.story__marker[data-state='next'] .story__marker-ring {
+  border-style: dashed;
+  transform: scale(0.8);
+}
+
+.story__marker[data-state='active'] .story__marker-dot,
+.story__marker[data-state='done'] .story__marker-dot {
+  background: var(--cream);
+}
+
+.story__marker[data-state='done'] .story__marker-ring {
+  transform: scale(0.62);
+}
+
+.story__marker[data-state='active']::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
+  animation: story-ripple 1.4s var(--ease-out) 1;
+  opacity: 0;
+}
+
+@keyframes story-ripple {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.story__marker:hover .story__marker-ring,
+.story__marker:focus-visible .story__marker-ring {
+  transform: scale(1.12);
+}
+
+.story__marker:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.story__marker-label {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.story__marker--cimahi .story__marker-label {
+  left: auto;
+  right: 100%;
+}
+
+.story__traveller {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow:
+    0 0 0 3px var(--green),
+    0 0 0 4.5px var(--cream);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.story__region {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.story__compass {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 1;
+}
+
+.story__compass-dash {
+  stroke-dasharray: 1 3;
+}
+
+.story__compass-needle {
+  fill: var(--green);
+}
+
+.story__compass-north {
+  fill: var(--cream);
+}
+
+.story__legend {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  text-align: right;
+}
+
+.story__scale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story__scale-bar {
+  display: block;
+  height: 7px;
+  border: 1px solid var(--cream);
+  border-top: 0;
+}
+
+.story__scale-text {
+  min-width: 48px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.story__route-note {
+  max-width: 30ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.story__osm {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.story__osm a {
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ------------------------------------------------------------------
+   Pinned journey: one full-bleed stage
+------------------------------------------------------------------ */
+.journey-on.story {
+  padding-top: 0;
+}
+
+.journey-on .story__pin {
+  position: relative;
+  display: block;
+  height: 100svh;
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--cream);
+}
+
+.journey-on .story__map {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+
+/* While it is framed, the plate has a cream keyline */
+.story__frame {
+  display: none;
+}
+
+.journey-on .story__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  border: 1px solid var(--cream);
+  pointer-events: none;
+}
+
+.journey-on.story {
+  scroll-margin-top: calc(-1 * (var(--mast-h) + 24px));
+}
+
+/* The headline: first, alone, then it makes way for the map */
+.journey-on .story__intro-block {
+  position: absolute;
+  z-index: 3;
+  top: var(--mast-h);
+  bottom: var(--nav-h);
+  left: var(--gutter);
+  width: min(40vw, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.journey-on .story__title {
+  font-size: clamp(44px, 4.6vw, 84px);
+}
+
+.journey-on .story__intro {
+  max-width: 42ch;
+  margin-top: var(--head-to-copy);
+  padding-bottom: 0;
+}
+
+/* olive as a plate, not as ink: olive letters on this green are too faint to read */
+.journey-on .story__cue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 10px 14px;
+  background: var(--olive);
+  color: var(--cream);
+  margin-top: var(--copy-to-action);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Floating postcards: placed by journey.ts beside their checkpoints */
+.journey-on .story__cards {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  margin: 0;
+  pointer-events: none;
+}
+
+.journey-on .story__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--card-w);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+/* Chapter bar */
+.journey-on .story__nav {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--nav-h);
+  padding: 6px var(--gutter);
+  border-top: 1px solid var(--cream);
+  background: var(--green);
+}
+
+.story__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(520px, 50%);
+}
+
+.story__steps-rule {
+  position: absolute;
+  top: 21px;
+  left: 5px;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed var(--cream);
+  pointer-events: none;
+}
+
+.story__steps-rule span {
+  display: block;
+  width: calc(75% - 4px);
+  height: 2px;
+  margin-top: -1.5px;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.story__step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 16px 0 4px;
+  color: var(--cream);
+  text-align: left;
+}
+
+.story__step-dot {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  background: var(--green);
+  transition:
+    background-color 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.story__step[data-state='done'] .story__step-dot,
+.story__step[data-state='active'] .story__step-dot {
+  background: var(--cream);
+}
+
+.story__step[data-state='active'] .story__step-dot {
+  transform: scale(1.3);
+}
+
+.story__step-year {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.story__step[data-state='active'] .story__step-year {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.story__step:hover .story__step-year {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.story__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.story__skip {
+  margin-right: 12px;
+  font-size: 15px;
+}
+
+/* Desktop moves through the story by scrolling or by the years; the arrows are for touch sizes */
+@media (min-width: 1024px) {
+  .story__controls .round-btn {
+    display: none;
+  }
+  .story__skip {
+    margin-right: 0;
+  }
+}
+
+/* Map furniture, clear of the masthead and the chapter bar */
+.journey-on .story__region {
+  top: calc(var(--mast-h) + 22px);
+  left: var(--gutter);
+}
+
+.journey-on .story__compass {
+  top: calc(var(--mast-h) + 16px);
+  right: var(--gutter);
+}
+
+/* bottom left: the open sea of most frames, and clear of the cards' favoured side */
+.journey-on .story__legend {
+  left: var(--gutter);
+  right: auto;
+  bottom: calc(var(--nav-h) + 18px);
+  justify-items: start;
+  text-align: left;
+}
+
+.journey-on .story__grid-label[data-axis='y'] {
+  margin-left: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__marker[data-state='active']::after {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Tablets
+------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .story__title {
+    grid-column: 1 / -1;
+  }
+  .story__intro {
+    grid-column: 1 / 8;
+    margin-top: var(--head-to-copy);
+  }
+  .story__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story {
+    --card-w: 340px;
+  }
+  .journey-on .story__intro-block {
+    width: min(44vw, 520px);
+  }
+  .journey-on .story__title {
+    font-size: clamp(40px, 5.4vw, 56px);
+  }
+  .story__route-note {
+    display: none;
+  }
+}
+
+/* Portrait tablets: the plate sits above the headline, as on phones */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .journey-on .story__intro-block {
+    top: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--nav-h) + 40px);
+    width: auto;
+    display: block;
+  }
+  .journey-on .story__intro {
+    max-width: 52ch;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Phones: the story becomes a bottom sheet under the map
+------------------------------------------------------------------ */
+@media (max-width: 699px) {
+  .story {
+    --nav-h: 64px;
+  }
+  .story__intro {
+    grid-column: 1 / -1;
+  }
+  .story__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story__map {
+    height: 300px;
+  }
+  .story__geo--sea {
+    font-size: 13px;
+  }
+  .story__marker-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  /* labels sit above the markers so they never run off the narrow map */
+  .story__marker-label,
+  .story__marker--cimahi .story__marker-label {
+    left: 50%;
+    right: auto;
+    top: -4px;
+    transform: translate(-50%, -100%);
+  }
+
+  .journey-on .story__intro-block {
+    top: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--nav-h) + 28px);
+    width: auto;
+    display: block;
+  }
+  .journey-on .story__title {
+    font-size: clamp(34px, 9.6vw, 46px);
+  }
+  .journey-on .story__intro {
+    margin-top: 14px;
+    font-size: 15.5px;
+  }
+  .journey-on .story__cue {
+    margin-top: 18px;
+    font-size: 12px;
+  }
+
+  .journey-on .story__card {
+    width: calc(100% - 24px);
+    padding: 20px 22px 22px;
+  }
+  .story__card-year {
+    font-size: 46px;
+  }
+  .story__card-place {
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 16px;
+  }
+  .story__card-text {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .story__visit {
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 14px;
+  }
+  .story__address {
+    display: block;
+  }
+  .story__address span:not(:last-child)::after {
+    content: ', ';
+  }
+  .story__hours {
+    margin-top: 8px;
+    gap: 2px;
+  }
+  .story__cta {
+    min-height: 48px;
+    margin-top: 12px;
+  }
+
+  .journey-on .story__nav {
+    gap: 8px;
+    padding: 4px 12px;
+  }
+  .story__steps {
+    width: auto;
+    flex: 1;
+    max-width: 230px;
+  }
+  .journey-on .story__step-year {
+    font-size: 14px;
+  }
+  .story__skip {
+    margin-right: 0;
+    font-size: 14px;
+  }
+  /* the timeline needs the room, and two arrows already stand beside it */
+  .story__skip .arrow {
+    display: none;
+  }
+  .journey-on .round-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .journey-on .story__region {
+    top: calc(var(--mast-h) + 14px);
+    left: 14px;
+    font-size: 11px;
+  }
+  .journey-on .story__compass {
+    top: calc(var(--mast-h) + 8px);
+    right: 10px;
+    width: 40px;
+    height: 40px;
+  }
+  /* the sheet covers the lower map, so the legend moves under the region name */
+  .journey-on .story__legend {
+    top: calc(var(--mast-h) + 36px);
+    left: 14px;
+    right: auto;
+    bottom: auto;
+    justify-items: start;
+    text-align: left;
+  }
+  /* on a phone the bar shows the current year; the others stay as dots (and keep their names) */
+  .journey-on .story__step:not([data-state='active']) .story__step-year {
+    opacity: 0;
+  }
+  .story__osm {
+    font-size: 10px;
+  }
+}
+
+/* Short phones: the visit card tightens so the checkpoint keeps its share of the map */
+@media (max-width: 699px) and (max-height: 760px) {
+  .journey-on .story__card {
+    padding: 16px 18px 18px;
+    outline-offset: -6px;
+  }
+  .journey-on .story__card-year {
+    font-size: 38px;
+  }
+  .journey-on .story__card-place {
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 15px;
+  }
+  .journey-on .story__card-text {
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .journey-on .story__visit {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .journey-on .story__hours {
+    margin-top: 6px;
+    gap: 1px;
+  }
+  .journey-on .story__hours dd span {
+    display: inline;
+    margin-left: 0.5em;
+  }
+  .journey-on .story__hours > div {
+    grid-template-columns: 8.4em minmax(0, 1fr);
+    gap: 8px;
+  }
+  .journey-on .story__cta {
+    min-height: 44px;
+    margin-top: 10px;
+  }
+}

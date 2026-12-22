@@ -1,0 +1,40 @@
+{
+  "name": "dharma-boutique-roastery",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:preview": "tsc -b && vite build --mode preview --outDir dist-preview",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "assets": "node scripts/process-assets.mjs",
+    "typecheck": "tsc -b",
+    "packs": "python3 scripts/build-packs.py",
+    "cup": "python3 scripts/build-cup.py",
+    "check:release": "node scripts/check-release.mjs",
+    "sync:instagram": "node scripts/sync-instagram.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "gsap": "^3.15.1",
+    "marked": "^16.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "d3-geo": "^3.1.2",
+    "oxlint": "^1.98.0",
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "world-atlas": "^2.0.2"
+  }
+}

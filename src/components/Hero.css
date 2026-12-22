@@ -1,0 +1,160 @@
+/* ------------------------------------------------------------------
+   Hero: A Cup Through Time. One cup on buttercream, the headline set around its circle.
+   --cup is the square that holds the photograph; the saucer fills 88% of it.
+------------------------------------------------------------------ */
+.hero {
+  --cup: min(46vw, (100svh - var(--mast-h) - 130px) * 1.08);
+  --cy: calc(var(--mast-h) + (100svh - var(--mast-h) - 104px) / 2);
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--green);
+}
+
+.hero__cup {
+  position: absolute;
+  top: calc(var(--cy) - var(--cup) / 2);
+  left: calc(50% - var(--cup) / 2);
+  width: var(--cup);
+  height: var(--cup);
+}
+
+.hero__tilt,
+.hero__tilt img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6.3vw, 118px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.028em;
+  font-variation-settings: 'opsz' 144;
+}
+
+/* "Old Soul." above the equator on the left, "Fresh Roast." below it on the right:
+   each sits where the circle has already curved away */
+.hero__word {
+  --shift: 0px;
+  position: absolute;
+  white-space: nowrap;
+  transform: translate3d(var(--shift), -50%, 0);
+}
+
+.hero__word--a {
+  top: calc(var(--cy) - var(--cup) * 0.37);
+  right: calc(50% + var(--cup) * 0.33);
+}
+
+.hero__word--b {
+  top: calc(var(--cy) + var(--cup) * 0.37);
+  left: calc(50% + var(--cup) * 0.33);
+}
+
+.hero__mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.14em;
+  padding-bottom: 0.06em;
+}
+
+.hero__mask > * {
+  display: inline-block;
+}
+
+.hero__word em {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding-right: 0.1em; /* italic overhang */
+}
+
+.hero__foot {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.hero__lede {
+  font-size: clamp(15px, 0.3vw + 13px, 18px);
+  line-height: 1.5;
+}
+
+/* the green that opens inside the coffee (story/dive.ts) */
+.hero__dive {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: var(--green);
+  pointer-events: none;
+}
+
+/* ---- One stage with the atlas: the hero lies over it until the dive ---- */
+.opening__stage.is-cinema {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--green);
+}
+
+.is-cinema .hero {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+}
+
+.is-cinema .story {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Portrait: word, cup, word ---- */
+@media (max-width: 699px), (max-width: 1023px) and (orientation: portrait) {
+  .hero {
+    --cup: min(83vw, 47svh);
+    --cy: calc(var(--mast-h) + (100svh - var(--mast-h) - 76px) / 2);
+  }
+  .hero__title {
+    font-size: clamp(44px, 15vw, 104px);
+  }
+  .hero__word--a {
+    top: calc(var(--cy) - var(--cup) * 0.44 - 0.66em);
+    right: auto;
+    left: var(--gutter);
+  }
+  .hero__word--b {
+    top: calc(var(--cy) + var(--cup) * 0.44 + 0.62em);
+    left: auto;
+    right: var(--gutter);
+  }
+}
+
+/* short landscape screens: everything still fits one screen, the copy in a single row */
+@media (max-height: 559px) and (orientation: landscape) {
+  .hero {
+    --cup: min(44vw, (100svh - var(--mast-h) - 58px) * 1.08);
+    --cy: calc(var(--mast-h) + (100svh - var(--mast-h) - 50px) / 2);
+    min-height: 320px;
+  }
+  .hero__foot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    bottom: env(safe-area-inset-bottom);
+  }
+  .hero__lede br {
+    display: none;
+  }
+}

@@ -1,0 +1,576 @@
+/* ------------------------------------------------------------------
+   Coffee: the coffee selector. One bag standing on a tuning dial.
+   --field, --ink and --accent come from the category theme (data/packaging.ts).
+------------------------------------------------------------------ */
+.coffee {
+  /* One viewport under the masthead: every step is sized from the screen height, and the bag takes
+     what is left. Below the bag's minimum the section simply grows; nothing is clipped. */
+  --bar: 60px; /* the masthead's solid bar; its notch hangs into --pad-top */
+  --pad-top: clamp(40px, 5svh, 56px);
+  --title: clamp(40px, min(5.6vw, 8svh), 88px);
+  --title-tabs: clamp(6px, 1.6svh, 18px);
+  --tabs-bag: clamp(12px, 2svh, 28px);
+  --bag-dial: clamp(24px, 3.8svh, 46px);
+  --dial-h: 152px;
+  --pad-bottom: clamp(32px, 4.4svh, 48px);
+  --bag-h: clamp(
+    280px,
+    min(
+      100svh - var(--bar) - var(--pad-top) - var(--title) * 1.05 - var(--title-tabs) - 44px - var(--tabs-bag) -
+        var(--bag-dial) + 14px - var(--dial-h) - var(--pad-bottom),
+      58vw
+    ),
+    620px
+  );
+  --ground: var(--field);
+  position: relative;
+  overflow: clip;
+  /* lands exactly under the masthead */
+  scroll-margin-top: calc(var(--bar) - var(--mast-h) - 24px);
+  margin-top: var(--chapter);
+  padding: var(--pad-top) 0 var(--pad-bottom);
+  background: var(--field);
+  color: var(--ink);
+}
+
+.coffee__head {
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.coffee__title {
+  font-size: var(--title);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  word-spacing: 0.05em;
+  padding-inline: 0.08em; /* italic overhang */
+}
+
+/* the roman n and the italic t need air between them */
+.coffee__title em {
+  margin-left: 0.04em;
+  letter-spacing: -0.01em;
+}
+
+/* Category names, set as type: no boxes */
+.coffee__tabs {
+  position: relative;
+  display: flex;
+  gap: clamp(28px, 3.4vw, 52px);
+  margin-top: var(--title-tabs);
+}
+
+.coffee__tab {
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.5vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.coffee__underline {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  height: 2px;
+  background: var(--ink);
+  transition:
+    transform 0.3s var(--ease),
+    width 0.3s var(--ease);
+}
+
+/* ---- Identity | bag | chosen coffee, all standing on the dial ---- */
+.coffee__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(calc(var(--bag-h) * 0.62), 32%) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    '.    stage .'
+    'id   stage name'
+    'all  stage ask'
+    '.    stage .'
+    'dial dial  dial';
+  max-width: var(--maxw);
+  margin: var(--tabs-bag) auto 0;
+  padding-inline: var(--gutter);
+}
+
+.coffee__identity {
+  grid-area: id;
+  justify-self: center;
+  width: clamp(200px, 21vw, 320px);
+}
+
+/* the line box is trimmed to the figures; it also masks them while they roll */
+.coffee__big {
+  overflow: hidden;
+  margin-left: -0.05em;
+  padding-inline: 0.05em;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(108px, min(14vw, 22svh), 214px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-variant-numeric: lining-nums;
+  font-variation-settings: 'opsz' 144;
+  white-space: nowrap;
+}
+
+.coffee__digit {
+  display: inline-block;
+}
+
+.coffee__collection {
+  margin-top: 0.1em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(25px, 2.6vw, 40px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.coffee__collection em {
+  display: block;
+  font-weight: 400;
+}
+
+.coffee__all {
+  grid-area: all;
+  justify-self: start;
+  /* starts on the collection's left edge */
+  margin: 10px 0 0 calc((100% - clamp(200px, 21vw, 320px)) / 2);
+}
+
+/* name and link share one left edge */
+.coffee__name,
+.coffee__ask {
+  --col: clamp(190px, 23vw, 340px);
+  justify-self: start;
+  max-width: var(--col);
+  margin-left: calc((100% - var(--col)) / 2);
+}
+
+.coffee__name {
+  grid-area: name;
+  align-self: end;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, min(3.7vw, 6.2svh), 58px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.coffee__name > span {
+  display: block;
+  animation: coffee-name 0.45s var(--ease-out) backwards;
+}
+
+@keyframes coffee-name {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.coffee__ask {
+  grid-area: ask;
+  max-width: none;
+  white-space: nowrap;
+  margin-top: 10px;
+}
+
+/* ---- The bag ---- */
+.coffee__stage {
+  position: relative;
+  z-index: 1;
+  grid-area: stage;
+  display: grid;
+  justify-items: center;
+}
+
+.pack {
+  position: relative;
+  height: var(--bag-h);
+  aspect-ratio: 748 / 1400;
+  container-type: size;
+}
+
+.pack__face {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.pack__face[data-shown] {
+  visibility: visible;
+}
+
+.pack img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pack__name {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 7.4cqw;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  font-variation-settings: 'opsz' 40;
+  pointer-events: none;
+}
+
+.pack__name > span {
+  display: block;
+  animation: stamp 0.35s var(--ease-out) backwards;
+}
+
+.pack__name > span[data-long] {
+  font-size: 6.2cqw;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.pack__name--green {
+  color: var(--green);
+}
+
+.pack__name--cream {
+  color: var(--cream);
+}
+
+/* ---- The dial ---- */
+.coffee__dial {
+  grid-area: dial;
+  /* the arc runs off both sides of the page */
+  margin-inline: calc(50% - 50vw);
+  /* the arc starts 14px into the dial */
+  margin-top: calc(var(--bag-dial) - 14px);
+}
+
+.dial {
+  position: relative;
+  height: var(--dial-h);
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dial[data-dragging] {
+  cursor: grabbing;
+}
+
+.dial__scale {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  pointer-events: none;
+}
+
+.dial__arc {
+  stroke-width: 1.5;
+}
+
+.dial__needle {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.dial__name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  transform-origin: 50% 0;
+  cursor: inherit;
+}
+
+.dial__name[aria-current] {
+  font-weight: 600;
+}
+
+.dial__name:not([aria-current]):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.dial__name:focus-visible {
+  outline-offset: -4px;
+}
+
+.dial__nav {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  gap: 14px;
+  transform: translateX(-50%);
+}
+
+.dial__nav .round-btn {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---- Full catalogue ---- */
+.catalog {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--green);
+  color: var(--cream);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.catalog__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 64px;
+}
+
+.catalog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.catalog__head h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1;
+}
+
+.catalog__head em {
+  font-weight: 400;
+}
+
+.catalog__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 600;
+}
+
+.catalog__tools {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cream);
+  background: var(--green);
+}
+
+.catalog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.catalog__filters button {
+  min-height: 44px;
+  min-width: 44px;
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.catalog__filters button[aria-pressed='true'] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.catalog__search {
+  flex: 0 1 320px;
+}
+
+.catalog__search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--cream);
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--green);
+  font: inherit;
+}
+
+.catalog__group {
+  margin-top: 40px;
+}
+
+.catalog__group h3 {
+  font-size: clamp(24px, 2.4vw, 36px);
+}
+
+.catalog__group h3 em {
+  font-weight: 400;
+}
+
+.catalog__group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  column-gap: var(--gap);
+  margin-top: 16px;
+}
+
+.catalog__group li {
+  border-bottom: 1px solid var(--olive);
+}
+
+.catalog__group button {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  text-align: left;
+}
+
+.catalog__group button:hover {
+  font-style: italic;
+}
+
+.catalog__empty {
+  margin-top: 40px;
+}
+
+.catalog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  font-size: 15px;
+}
+
+/* ---- Preview notice: small, always readable, in the corner ---- */
+.coffee__notice {
+  position: absolute;
+  bottom: 8px;
+  left: var(--gutter);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Narrower than a laptop: long names take two lines on the dial */
+@media (max-width: 1099px) {
+  .coffee {
+    --dial-h: 174px;
+  }
+  .dial__name {
+    max-width: 180px;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 899px) {
+  .coffee {
+    --bar: 55px;
+  }
+}
+
+/* ---- Phones: a single column, name between the bag and the dial ---- */
+@media (max-width: 767px) {
+  .coffee {
+    --title: clamp(38px, 11.4vw, 60px);
+    --bag-h: clamp(270px, 38svh, 380px);
+    --bag-dial: 28px;
+  }
+  .coffee__panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'id' 'stage' 'name' 'dial' 'ask' 'all';
+    margin-top: 20px;
+  }
+  .coffee__identity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: auto;
+  }
+  .coffee__big {
+    font-size: clamp(76px, 23vw, 108px);
+  }
+  .coffee__collection {
+    margin-top: 0;
+    font-size: clamp(24px, 7vw, 32px);
+  }
+  .coffee__stage {
+    margin-top: 12px;
+  }
+  .coffee__name {
+    display: grid;
+    align-content: center;
+    justify-self: stretch;
+    max-width: none;
+    margin-left: 0;
+    /* two lines are always reserved, so the dial never moves */
+    min-height: 2.16em;
+    margin-top: 12px;
+    font-size: clamp(28px, 8.4vw, 40px);
+    line-height: 1.06;
+    text-align: center;
+  }
+  .coffee__dial {
+    margin-top: calc(var(--bag-dial) - 14px);
+  }
+  .coffee__notice {
+    position: static;
+    margin-top: 16px;
+    padding-inline: var(--gutter);
+    text-align: center;
+  }
+  .dial__name {
+    max-width: clamp(118px, 34vw, 136px);
+    padding: 4px 2px;
+    font-size: 16.5px;
+  }
+  .coffee__ask,
+  .coffee__all {
+    justify-self: center;
+    width: auto;
+    margin: 4px 0 0;
+  }
+}

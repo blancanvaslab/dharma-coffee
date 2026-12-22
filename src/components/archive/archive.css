@@ -1,0 +1,793 @@
+/* ------------------------------------------------------------------
+   /journal — masthead, contact sheet, then the index
+------------------------------------------------------------------ */
+.archive {
+  --side: var(--gutter);
+  --glide: cubic-bezier(0.22, 0.68, 0.2, 1);
+}
+
+/* ---- The Journal ---- */
+.jr-mast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  padding: calc(var(--mast-h) + clamp(32px, 3.2vw, 52px)) var(--side) clamp(30px, 2.7vw, 46px);
+  background: var(--cream);
+}
+
+.jr-mast__title {
+  font-size: clamp(68px, 8.6vw, 150px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  word-spacing: 0.02em;
+  font-variation-settings: 'opsz' 144;
+  white-space: nowrap;
+}
+
+.jr-mast__title em {
+  font-weight: 500;
+}
+
+.jr-mast__intro {
+  flex: 0 1 346px;
+  padding-bottom: clamp(8px, 1.15vw, 20px); /* sits on the headline's baseline, not on its descender */
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* ---- The contact sheet ---- */
+.jr-gallery {
+  --edge: clamp(16px, 1.7vw, 34px);
+  padding: clamp(28px, 2.4vw, 40px) var(--edge) clamp(20px, 1.9vw, 34px);
+  background: var(--green);
+  color: var(--cream);
+}
+
+/*
+ * --o and --c are the widths of an open and a closed frame. A frame is always as wide as when it is open;
+ * --p (how far it is open) and --q (the same for all frames before it) place it and cover the rest of it.
+ */
+.jr-sheet__strip {
+  --gap: 10px;
+  --n: 5;
+  --share: 0.545;
+  --pad: 0px;
+  --room: calc(100cqw - (var(--n) - 1) * var(--gap));
+  --o: calc(var(--room) * var(--share));
+  --c: calc((var(--room) - var(--o)) / (var(--n) - 1));
+  position: relative;
+  height: clamp(360px, 48svh, 560px);
+  container-type: inline-size;
+}
+
+.jr-sheet__strip[data-count='4'] {
+  --n: 4;
+}
+
+.jr-sheet__strip[data-count='3'] {
+  --n: 3;
+  --share: 0.6;
+}
+
+.jr-sheet__strip[data-count='2'] {
+  --n: 2;
+  --share: 0.66;
+}
+
+.jr-sheet__strip[data-count='1'] {
+  --n: 1;
+  --o: 100cqw;
+  --c: 100cqw;
+}
+
+.jr-frame {
+  --hidden: calc((1 - var(--p)) * (var(--o) - var(--c)));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pad);
+  width: var(--o);
+  overflow: hidden;
+  background: var(--olive);
+  color: var(--cream);
+  clip-path: inset(0 var(--hidden) 0 0);
+  transform: translate3d(calc(var(--i) * (var(--c) + var(--gap)) + var(--q) * (var(--o) - var(--c))), 0, 0);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jr-frame[data-art='cream'] {
+  background: var(--cream);
+}
+
+/* The closed strip shows the part of the picture around its focal point (--f) */
+.jr-frame__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: inherit;
+  transform: translate3d(calc(var(--hidden) * var(--f) * -1), 0, 0);
+  will-change: transform;
+}
+
+.jr-frame__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* An engraving is shown whole at both sizes */
+.jr-frame[data-art] .jr-frame__photo img {
+  padding: 24px clamp(8px, 7%, 40px);
+  object-fit: contain;
+  transform: scale(calc(var(--k, 0.5) + (1 - var(--k, 0.5)) * var(--p)));
+}
+
+.jr-frame__plate {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: italic 500 24px var(--serif);
+}
+
+.jr-frame__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 14px 10px 13px 11px;
+  background: var(--green);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  transition: opacity 220ms var(--ease) 260ms;
+}
+
+/* the open frame's title stands below the sheet */
+.jr-frame[aria-current] .jr-frame__label {
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+
+/* drawn inside, where the clip cannot cut it off */
+.on-dark .jr-frame:focus-visible {
+  outline: none;
+}
+
+.jr-frame:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0 var(--hidden) 0 0;
+  border: 3px solid var(--cream);
+  box-shadow: inset 0 0 0 3px var(--green);
+}
+
+.jr-sheet__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(14px, 1.3vw, 24px);
+}
+
+.jr-sheet__title {
+  font-size: clamp(30px, 2.6vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+
+.jr-sheet__title a {
+  display: block;
+  padding-block: 8px;
+  text-decoration: none;
+  animation: archive-title 320ms var(--glide);
+}
+
+@keyframes archive-title {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes archive-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- More stories ---- */
+.jr-stories {
+  padding: clamp(48px, 4.4vw, 80px) var(--side) clamp(56px, 5.6vw, 96px);
+  background: var(--cream);
+}
+
+/* title, categories and search on one line; the search keeps its width when it opens */
+.jr-stories__head {
+  display: grid;
+  grid-template-columns: auto 1fr 196px;
+  column-gap: clamp(20px, 1.75vw, 56px);
+  align-items: baseline;
+}
+
+.jr-stories__title {
+  font-size: clamp(48px, 3.6vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.jr-stories__title em {
+  font-weight: 500;
+}
+
+.jr-cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(16px, 1.3vw, 30px);
+}
+
+.jr-cats__btn,
+.jr-stories__order {
+  min-height: 44px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jr-cats__btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  transition: color var(--fast) var(--ease);
+}
+
+/* the width of the heavier weight is held, so choosing a category moves nothing */
+.jr-cats__btn::before {
+  content: attr(data-text) / '';
+  order: 1;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+
+.jr-cats__btn[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+.jr-cats__btn span {
+  position: relative;
+}
+
+.jr-cats__btn span::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 26px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--glide);
+}
+
+.jr-cats__btn[aria-pressed='true'] span::after {
+  transform: none;
+}
+
+/* Search the journal */
+.jr-search {
+  position: relative;
+  height: 44px;
+  font-size: clamp(16px, 1.15vw, 17px);
+}
+
+.jr-search__glass {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.jr-search__open {
+  width: 100%;
+  height: 44px;
+  padding-left: 34px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.jr-search__field {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-left: 34px;
+}
+
+.jr-search__field::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left;
+  animation: search-line 320ms var(--glide);
+}
+
+@keyframes search-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.jr-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+}
+
+.jr-search input:focus-visible {
+  outline: none; /* the line and the caret show it */
+}
+
+.jr-search input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.jr-search input:focus::placeholder {
+  opacity: 0.72;
+}
+
+.jr-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.jr-search__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  animation: archive-in 320ms var(--ease);
+}
+
+.jr-search__close .arrow {
+  width: 17px;
+  height: 17px;
+}
+
+@media (hover: hover) {
+  .jr-cats__btn:hover,
+  .jr-search__open:hover,
+  .jr-search__close:hover,
+  .jr-stories__order:hover {
+    color: var(--olive);
+  }
+}
+
+/* One cover, five titles */
+.jr-index {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 51fr);
+  justify-content: space-between;
+  column-gap: 5%;
+  align-items: start;
+  margin-top: clamp(32px, 3.2vw, 52px);
+}
+
+.jr-preview__cover {
+  position: relative;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+}
+
+.jr-preview__picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--olive);
+  color: var(--cream);
+}
+
+.jr-preview__picture[data-art='cream'] {
+  background: var(--cream);
+}
+
+.jr-preview__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jr-preview__picture[data-art] img {
+  padding: 3% 6%;
+  object-fit: contain;
+}
+
+.jr-preview__plate {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: italic 500 clamp(28px, 3vw, 44px) var(--serif);
+}
+
+.jr-preview__picture[data-enter] {
+  animation: cover-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cover-in {
+  from {
+    clip-path: inset(16% 0 0);
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.jr-preview__synopsis {
+  max-width: 34em;
+  min-height: 4.65em; /* three lines, so the button below stands still */
+  margin-top: clamp(20px, 1.8vw, 28px);
+  font-size: clamp(17px, 1.25vw, 19px);
+  line-height: 1.55;
+}
+
+.jr-preview__synopsis[data-swap] {
+  animation: archive-in 300ms var(--ease-out);
+}
+
+.jr-preview__read {
+  width: fit-content;
+  margin-top: clamp(18px, 1.6vw, 26px);
+}
+
+.stamp-link--ink {
+  color: var(--green);
+}
+
+.stamp-link--ink .stamp__print {
+  color: var(--cream);
+}
+
+.jr-index__side {
+  animation: archive-in 300ms var(--ease-out);
+}
+
+/* Five titles tall for good. The room around them (--air) lets the olive line and focus rings show, and
+   is less than the space between two titles, so at rest nothing is cut. */
+@media (min-width: 768px) {
+  .jr-index__list {
+    --air: 18px;
+    position: relative;
+    box-sizing: content-box;
+    height: var(--window, auto);
+    margin: calc(-1 * var(--air)) -10px calc(-1 * var(--air)) -26px;
+    padding: var(--air) 10px var(--air) 26px;
+    scroll-padding-block: var(--air);
+  }
+  .jr-index__list[data-long] {
+    overflow: hidden auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 10px calc(100% - 10px), transparent);
+    mask-image: linear-gradient(transparent, #000 10px calc(100% - 10px), transparent);
+  }
+  .jr-index__list[data-long]::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.jr-row + .jr-row {
+  margin-top: clamp(24px, 2.1vw, 34px);
+}
+
+.jr-row__link {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the olive accent: beside the words, never among them */
+.jr-row__link::before {
+  content: '';
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  left: -19px;
+  width: 3px;
+  background: var(--olive);
+  transform: scaleY(0);
+  transition: transform 260ms var(--glide);
+}
+
+.jr-row[data-on] .jr-row__link::before {
+  transform: none;
+}
+
+/* a generous target between the titles, without moving them */
+.jr-row__link::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0 -12px -24px;
+}
+
+.jr-row__title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 2.65vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  transition: color 240ms var(--ease);
+}
+
+.jr-row[data-on] .jr-row__title {
+  color: var(--olive);
+}
+
+.jr-row__cat {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.jr-row[data-new] {
+  animation: row-in 500ms var(--glide) calc(var(--n) * 35ms) backwards;
+}
+
+.jr-row:focus-visible {
+  outline: none; /* only a stop on the way to its link */
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Show more stories */
+.jr-more[data-done] {
+  visibility: hidden;
+}
+
+.jr-more {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-top: clamp(30px, 2.8vw, 46px);
+  font-size: clamp(17px, 1.25vw, 19px);
+  font-weight: 600;
+  transition: color 240ms var(--ease);
+}
+
+.jr-more__plus {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 280ms var(--glide);
+}
+
+@media (hover: hover) {
+  .jr-more:hover {
+    color: var(--olive);
+  }
+  .jr-more:hover .jr-more__plus {
+    transform: rotate(90deg);
+  }
+}
+
+.jr-stories__order {
+  display: block;
+  margin-top: 12px;
+}
+
+.jr-none {
+  min-height: 50svh;
+  padding-block: clamp(40px, 5vw, 80px);
+}
+
+.jr-none p {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.3;
+}
+
+.jr-none .cta {
+  margin-top: 16px;
+}
+
+.jr-stories__notice {
+  margin-top: clamp(28px, 2.6vw, 40px);
+  font-size: 13px;
+}
+
+/* ---- Nothing published yet ---- */
+.jr-gallery--empty {
+  padding: clamp(48px, 5vw, 88px) var(--side) var(--chapter);
+}
+
+.jr-gallery--empty p {
+  max-width: 28em;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.3;
+}
+
+.jr-gallery__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 20px;
+}
+
+/* ------------------------------------------------------------------
+   Narrower: the categories take a line of their own
+------------------------------------------------------------------ */
+@media (max-width: 1339px) {
+  .jr-stories__head {
+    grid-template-columns: 1fr 196px;
+    row-gap: 10px;
+  }
+  .jr-cats {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    gap: 0 28px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .jr-sheet__strip {
+    --k: 0.25;
+  }
+  .jr-cats {
+    column-gap: 17px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Phones: three frames in view, the rest to the side; the cover opens under its title
+------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  .jr-mast {
+    display: block;
+    padding-top: calc(var(--mast-h) + 36px);
+    padding-bottom: 28px;
+  }
+  .jr-mast__title {
+    font-size: clamp(48px, 15.6vw, 68px);
+  }
+  .jr-mast__intro {
+    max-width: 346px;
+    margin-top: 14px;
+    padding-bottom: 0;
+  }
+  .jr-gallery:not(.jr-gallery--empty) {
+    --edge: var(--gutter);
+    padding-bottom: 32px;
+  }
+  .jr-sheet__strip {
+    --gap: 8px;
+    --pad: var(--gutter);
+    --c: 19vw;
+    --o: 58vw;
+    --k: 0.34;
+    height: clamp(330px, 50svh, 440px);
+    margin-inline: calc(-1 * var(--edge));
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .jr-sheet__strip[data-count='1'] {
+    --o: calc(100vw - 2 * var(--gutter));
+  }
+  .jr-sheet__strip::-webkit-scrollbar {
+    display: none;
+  }
+  /* the margin after the last frame */
+  .jr-sheet__strip::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--pad) + (var(--n) - 1) * (var(--c) + var(--gap)) + var(--o));
+    width: var(--pad);
+    height: 1px;
+  }
+  .jr-sheet__foot {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+  }
+  .jr-sheet__title {
+    display: grid;
+    align-items: center;
+    min-height: calc(2.24em + 16px);
+    font-size: 28px;
+  }
+  .jr-stories__head {
+    display: block;
+  }
+  .jr-stories__title {
+    font-size: clamp(40px, 11.5vw, 48px);
+  }
+  .jr-cats {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 24px;
+    margin-top: 10px;
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jr-cats::-webkit-scrollbar {
+    display: none;
+  }
+  .jr-cats__btn {
+    flex: none;
+    font-size: 16px;
+  }
+  .jr-search {
+    max-width: 420px;
+    margin-top: 4px;
+  }
+  .jr-index {
+    display: block;
+    margin-top: 28px;
+  }
+  .jr-row__title {
+    font-size: clamp(24px, 6.6vw, 28px);
+  }
+  .jr-row__link::before {
+    left: -16px;
+  }
+  .jr-preview {
+    margin-top: 18px;
+    padding-bottom: 14px;
+    animation: archive-in 360ms var(--ease-out);
+  }
+  .jr-preview__synopsis {
+    min-height: 0;
+    margin-top: 16px;
+    font-size: 16px;
+  }
+}

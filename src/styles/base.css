@@ -1,0 +1,439 @@
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/dm-sans/opsz.css';
+
+/* ------------------------------------------------------------------
+   Tokens. Exactly three authored colours. Nothing else.
+------------------------------------------------------------------ */
+:root {
+  --green: #073f39;
+  --cream: #f8eacc;
+  --olive: #586d32;
+
+  --serif: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --gutter: clamp(20px, 5.6vw, 96px);
+  --gap: clamp(16px, 2.2vw, 32px);
+  --chapter: clamp(72px, 10vw, 160px);
+  --maxw: 1600px;
+
+  --head-to-copy: clamp(16px, 2vw, 32px);
+  --copy-to-action: clamp(24px, 2.6vw, 40px);
+
+  --mast-h: 76px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 200ms;
+
+  color-scheme: light;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --mast-h: 64px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reset and base
+------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* No CSS smooth scrolling: it fights ScrollTrigger's snapping. In-page links glide via main.tsx. */
+html {
+  scroll-padding-top: calc(var(--mast-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* The colour an action stands on: the arrow turns to it when its ring fills */
+:root {
+  --ground: var(--cream);
+}
+
+.on-dark {
+  --ground: var(--green);
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: clamp(16px, 0.25vw + 15px, 19px);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* Focus: always visible, always one of the three colours */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--cream);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--green);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--fast) var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--green);
+}
+
+/* ------------------------------------------------------------------
+   Grid
+------------------------------------------------------------------ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------
+   Shared type roles
+------------------------------------------------------------------ */
+.label {
+  font-family: var(--sans);
+  font-size: clamp(12px, 0.15vw + 11.5px, 14px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.chapter-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(38px, 5.4vw + 14px, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 144;
+}
+
+.chapter-title em {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.prose {
+  max-width: 52ch;
+  line-height: 1.62;
+}
+
+.prose + .prose {
+  margin-top: clamp(12px, 1.2vw, 20px);
+}
+
+/* ------------------------------------------------------------------
+   Actions: three kinds, one arrow (components/Arrow.tsx)
+   .cta         text and an arrow: the default for a standalone link
+   .cta-circle  text and an arrow in a ring: opens a whole collection
+   .btn         solid: a visit or a conversion, at most one per section
+   Links inside running text keep their underline (.article__body a).
+------------------------------------------------------------------ */
+.arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  overflow: visible;
+  transition: transform 240ms var(--ease);
+}
+
+.cta,
+.cta-circle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--sans);
+  font-size: clamp(16px, 0.2vw + 14px, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-align: left;
+  text-decoration: none;
+}
+
+.cta {
+  gap: 10px;
+}
+
+.cta-circle {
+  gap: 14px;
+}
+
+.cta-circle__ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background-color 240ms var(--ease);
+}
+
+.cta-circle__ring .arrow {
+  transition:
+    transform 240ms var(--ease),
+    color 240ms var(--ease);
+}
+
+/* The ring fills with the text colour, the arrow takes the ground's (--ground) */
+.cta-circle:focus-visible .cta-circle__ring {
+  background: currentColor;
+}
+
+.cta-circle:focus-visible .arrow {
+  color: var(--ground);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1.5px solid var(--green);
+  border-radius: 2px;
+  background: var(--green);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: clamp(16px, 0.2vw + 14px, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color 240ms var(--ease),
+    color 240ms var(--ease);
+}
+
+.btn--olive-ink {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--olive);
+}
+
+/* Round arrow control, shared by the story, the dial, the gallery and the lightbox */
+.round-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition:
+    background-color 240ms var(--ease),
+    color 240ms var(--ease);
+}
+
+.round-btn:disabled {
+  cursor: default;
+  border-style: dashed;
+}
+
+/* Keyboard focus moves the arrow as hover does */
+:is(a, button):focus-visible {
+  --go: 1;
+}
+
+@media (hover: hover) {
+  :is(a, button):hover:not(:disabled) {
+    --go: 1;
+  }
+  .cta-circle:hover .cta-circle__ring {
+    background: currentColor;
+  }
+  .cta-circle:hover .arrow {
+    color: var(--ground);
+  }
+  .btn:hover {
+    background: var(--cream);
+    color: var(--green);
+  }
+  .btn--olive-ink:hover {
+    background: var(--olive);
+    color: var(--cream);
+  }
+  .round-btn:hover:not(:disabled) {
+    background: var(--green);
+    color: var(--cream);
+  }
+  .on-dark .round-btn:hover:not(:disabled) {
+    background: var(--cream);
+    color: var(--green);
+  }
+}
+
+.arrow--right {
+  transform: translateX(calc(var(--go, 0) * 4px));
+}
+
+.arrow--left {
+  transform: translateX(calc(var(--go, 0) * -4px));
+}
+
+.arrow--down {
+  transform: translateY(calc(var(--go, 0) * 3px));
+}
+
+.arrow--up {
+  transform: translateY(calc(var(--go, 0) * -4px));
+}
+
+.arrow--out {
+  transform: translate(calc(var(--go, 0) * 3px), calc(var(--go, 0) * -3px));
+}
+
+/* inside a ring there is less room */
+:is(.cta-circle__ring, .round-btn) .arrow--right {
+  transform: translateX(calc(var(--go, 0) * 2px));
+}
+
+:is(.cta-circle__ring, .round-btn) .arrow--left {
+  transform: translateX(calc(var(--go, 0) * -2px));
+}
+
+:is(.cta-circle__ring, .round-btn) .arrow--down {
+  transform: translateY(calc(var(--go, 0) * 2px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow.arrow {
+    transform: none;
+  }
+}
+
+/* Chapters focused programmatically (menu navigation) show no outline */
+section[tabindex='-1']:focus,
+main:focus {
+  outline: none;
+}
+
+main {
+  overflow-x: clip;
+}
+
+/* Space held while a journal route loads, so the footer does not jump */
+.route-loading {
+  min-height: 100svh;
+}

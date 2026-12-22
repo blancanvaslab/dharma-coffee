@@ -1,0 +1,32 @@
+/* ------------------------------------------------------------------
+   Page not found
+------------------------------------------------------------------ */
+.notfound {
+  padding-top: calc(var(--mast-h) + clamp(56px, 7vw, 112px));
+  padding-bottom: var(--chapter);
+}
+
+.notfound__title {
+  grid-column: 1 / 10;
+}
+
+.notfound__text {
+  grid-column: 1 / 7;
+  margin-top: var(--head-to-copy);
+}
+
+.notfound__links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 48px;
+  margin-top: var(--copy-to-action);
+}
+
+@media (max-width: 1023px) {
+  .notfound__title,
+  .notfound__text {
+    grid-column: 1 / -1;
+  }
+}
